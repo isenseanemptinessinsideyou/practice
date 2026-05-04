@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saphir Gold Workflow Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="loginPage" class="login-page">
+    <div class="login-card">
+      <div class="logo">SG</div>
+      <h1>Saphir Gold</h1>
+      <p>Internal Employee Task Management System</p>
+      <label for="email">Email</label>
+      <input id="email" type="email" value="intern@saphirgold.kz" placeholder="you@company.kz" autocomplete="username" />
+      <label for="password">Password</label>
+      <input id="password" type="password" value="password123" placeholder="••••••••" autocomplete="current-password" />
+      <button type="button" onclick="login()">Login</button>
+      <span class="hint">Demo credentials are pre-filled</span>
+    </div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo small">SG</div>
+        <div>
+          <h2>Saphir Gold</h2>
+          <p>Workflow System</p>
+        </div>
+      </div>
+      <button type="button" class="nav active" onclick="showPage('dashboard', this)">
+        <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+        <span class="nav-text">Dashboard</span>
+      </button>
+      <button type="button" class="nav" onclick="showPage('tasks', this)">
+        <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></span>
+        <span class="nav-text">Tasks</span>
+      </button>
+      <button type="button" class="nav" onclick="showPage('addTask', this)">
+        <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></span>
+        <span class="nav-text">Add Task</span>
+      </button>
+      <button type="button" class="nav" onclick="showPage('reports', this)">
+        <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10"/><path d="M12 20V4"/><path d="M6 20v-6"/></svg></span>
+        <span class="nav-text">Reports</span>
+      </button>
+      <button type="button" class="nav" onclick="showPage('profile', this)">
+        <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
+        <span class="nav-text">Profile</span>
+      </button>
+      <button type="button" class="logout" onclick="logout()">
+        <span class="nav-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></span>
+        <span class="nav-text">Logout</span>
+      </button>
+    </aside>
+
+    <main class="content">
+      <div class="content-bg" aria-hidden="true"></div>
+      <div class="content-inner">
+      <header class="topbar">
+        <div class="topbar__lead">
+          <p class="topbar__eyebrow">Saphir Gold · Internal</p>
+          <h2 class="topbar__title" id="topbarHeading">Dashboard</h2>
+        </div>
+        <span class="pill pill--glass" id="topbarDate"></span>
+      </header>
+      <section id="dashboard" class="page">
+        <h1>Dashboard</h1>
+        <p class="subtitle">Overview of internal workflow and employee task statistics.</p>
+        <div class="cards">
+          <div class="card card-stat card-stat--total"><h3>Total Tasks</h3><strong id="totalTasks">0</strong></div>
+          <div class="card card-stat card-stat--done"><h3>Completed</h3><strong id="completedTasks">0</strong></div>
+          <div class="card card-stat card-stat--progress"><h3>In Progress</h3><strong id="progressTasks">0</strong></div>
+          <div class="card card-stat card-stat--team"><h3>Employees</h3><strong>5</strong></div>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h2>Recent Activity</h2>
+          </div>
+          <ul id="recentActivity" class="activity-list"></ul>
+        </div>
+      </section>
+
+      <section id="tasks" class="page hidden">
+        <h1>Employee Tasks</h1>
+        <p class="subtitle">Task list used for workflow tracking and employee coordination.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th><th>Task</th><th>Employee</th><th>Status</th><th>Deadline</th><th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="taskTable"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="addTask" class="page hidden">
+        <h1>Add New Task</h1>
+        <p class="subtitle">Simple form with validation for creating internal workflow tasks.</p>
+        <div class="form-card">
+          <label for="taskTitle">Task title</label>
+          <input id="taskTitle" placeholder="Example: Prepare weekly sales report" />
+          <label for="employee">Assigned employee</label>
+          <select id="employee">
+            <option>Aigerim N.</option>
+            <option>Daniyar K.</option>
+            <option>Malika S.</option>
+            <option>Rauan T.</option>
+            <option>Intern</option>
+          </select>
+          <label for="status">Status</label>
+          <select id="status">
+            <option>Pending</option>
+            <option>In Progress</option>
+            <option>Completed</option>
+          </select>
+          <label for="deadline">Deadline</label>
+          <input id="deadline" type="date" />
+          <button type="button" onclick="addTask()">Save Task</button>
+          <p id="formMessage"></p>
+        </div>
+      </section>
+
+      <section id="reports" class="page hidden">
+        <h1>Reports</h1>
+        <p class="subtitle">Weekly task report generated from current workflow data.</p>
+        <div class="report-grid">
+          <div class="panel">
+            <div class="panel-head"><h2>Weekly Report</h2></div>
+            <p id="reportText"></p>
+          </div>
+          <div class="panel panel--code">
+            <div class="panel-head"><h2>API Response Example</h2></div>
+            <pre id="apiExample"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section id="profile" class="page hidden">
+        <h1>Profile</h1>
+        <p class="subtitle">User profile for the internship demonstration system.</p>
+        <div class="profile-card">
+          <div class="avatar">I</div>
+          <div class="profile-body">
+            <div class="profile-tags">
+              <span class="tag">Intern</span>
+              <span class="tag tag--muted">Demo workspace</span>
+            </div>
+            <h2>Software Engineering Intern</h2>
+            <p><span class="profile-label">Email</span> intern@saphirgold.kz</p>
+            <p><span class="profile-label">Role</span> Frontend Developer &amp; System Support</p>
+            <p><span class="profile-label">Company</span> Saphir Gold</p>
+          </div>
+        </div>
+      </section>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
